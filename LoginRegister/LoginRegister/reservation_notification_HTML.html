@@ -1,0 +1,227 @@
+<!--
+  ═══════════════════════════════════════════════════════
+  PASTE INSTRUCTIONS:
+  1. Replace your existing  <div id="tabReservation"> ... </div>
+     inside studentPage with the one below.
+  2. Replace your existing  <div id="tabNotifications"> ... </div>
+     inside studentPage with the one below.
+  ═══════════════════════════════════════════════════════
+-->
+
+
+<!-- ══ RESERVATION TAB ══ -->
+<div id="tabReservation" class="admin-tab" style="display:none;">
+  <h2 class="tab-title">📅 Lab Reservation</h2>
+
+  <div style="display:flex;gap:22px;max-width:1100px;margin:0 auto;align-items:flex-start;flex-wrap:wrap;">
+
+    <!-- LEFT: Reservation Form -->
+    <div style="flex:1;min-width:320px;background:#fff;border-radius:16px;overflow:hidden;
+                box-shadow:0 6px 28px rgba(108,63,199,0.13);border:1px solid #e0d8ff;">
+
+      <!-- Card Header -->
+      <div style="background:linear-gradient(135deg,#2d1b69,#4a2a9e);padding:16px 22px;
+                  display:flex;align-items:center;gap:10px;">
+        <span style="font-size:1.3rem;">📅</span>
+        <div>
+          <div style="color:#fff;font-weight:700;font-size:0.95rem;font-family:'Playfair Display',serif;">Reserve a Laboratory Slot</div>
+          <div style="color:rgba(200,184,240,0.75);font-size:0.75rem;">Fill in the details below to submit your request</div>
+        </div>
+      </div>
+
+      <div style="padding:22px;">
+
+        <!-- Status Message -->
+        <div id="reservationMsg" style="display:none;margin-bottom:16px;padding:11px 16px;border-radius:10px;font-size:0.86rem;font-weight:600;"></div>
+
+        <!-- Student Info Row -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+          <div>
+            <div class="res-label">ID Number</div>
+            <input type="text" id="resStudentId" class="res-input res-readonly" readonly>
+          </div>
+          <div>
+            <div class="res-label">Student Name</div>
+            <input type="text" id="resStudentName" class="res-input res-readonly" readonly>
+          </div>
+        </div>
+
+        <!-- Purpose -->
+        <div style="margin-bottom:16px;">
+          <div class="res-label">Purpose <span style="color:#e74c3c;">*</span></div>
+          <select id="resPurpose" class="res-input res-select">
+            <option value="">— Select Purpose —</option>
+            <option>C# Programming</option>
+            <option>C Programming</option>
+            <option>Java Programming</option>
+            <option>ASP.Net Programming</option>
+            <option>PHP Programming</option>
+            <option>Research</option>
+          </select>
+        </div>
+
+        <!-- Lab -->
+        <div style="margin-bottom:16px;">
+          <div class="res-label">Laboratory <span style="color:#e74c3c;">*</span></div>
+          <input type="text" id="resLab" class="res-input" placeholder="e.g. Lab 524">
+        </div>
+
+        <!-- Date + Time -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+          <div>
+            <div class="res-label">Date <span style="color:#e74c3c;">*</span></div>
+            <input type="date" id="resDate" class="res-input">
+          </div>
+          <div>
+            <div class="res-label">Time In <span style="color:#e74c3c;">*</span></div>
+            <input type="time" id="resTime" class="res-input">
+          </div>
+        </div>
+
+        <!-- Notes -->
+        <div style="margin-bottom:20px;">
+          <div class="res-label">Additional Notes <small style="font-weight:400;color:#aaa;text-transform:none;">(optional)</small></div>
+          <textarea id="resNotes" class="res-input" rows="3"
+            placeholder="Any special requests or details..."
+            style="resize:vertical;min-height:72px;"></textarea>
+        </div>
+
+        <!-- Remaining Sessions indicator -->
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;
+                    background:linear-gradient(135deg,#f5f3ff,#ede8fc);
+                    border:1px solid #d6ccf8;border-radius:10px;padding:10px 14px;">
+          <span style="font-size:1.2rem;">🎟️</span>
+          <div>
+            <div style="font-size:0.7rem;color:#8272b0;font-weight:700;letter-spacing:0.08em;">REMAINING SESSIONS</div>
+            <div style="font-size:1.15rem;font-weight:800;color:#6c3fc7;" id="resSessions">—</div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button onclick="submitReservation()"
+          style="width:100%;padding:12px 20px;background:linear-gradient(135deg,#7c4fd4,#4a2a9e);
+                 color:#fff;border:none;border-radius:10px;font-size:0.92rem;font-family:'DM Sans',sans-serif;
+                 font-weight:700;cursor:pointer;letter-spacing:0.04em;
+                 box-shadow:0 4px 18px rgba(124,79,212,0.4);
+                 transition:all 0.25s ease;display:flex;align-items:center;justify-content:center;gap:8px;">
+          📅 Submit Reservation
+        </button>
+
+      </div>
+    </div>
+
+    <!-- RIGHT: My Reservations History -->
+    <div style="flex:1.3;min-width:320px;background:#fff;border-radius:16px;overflow:hidden;
+                box-shadow:0 6px 28px rgba(108,63,199,0.13);border:1px solid #e0d8ff;">
+
+      <!-- Card Header -->
+      <div style="background:linear-gradient(135deg,#2d1b69,#4a2a9e);padding:16px 22px;
+                  display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:1.3rem;">📋</span>
+          <div>
+            <div style="color:#fff;font-weight:700;font-size:0.95rem;font-family:'Playfair Display',serif;">My Reservations</div>
+            <div style="color:rgba(200,184,240,0.75);font-size:0.75rem;">Track the status of your requests</div>
+          </div>
+        </div>
+        <button onclick="loadMyReservations()"
+          style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);
+                 color:#fff;padding:5px 12px;border-radius:7px;font-size:0.75rem;cursor:pointer;
+                 font-family:'DM Sans',sans-serif;transition:all 0.2s;">
+          🔄 Refresh
+        </button>
+      </div>
+
+      <div style="padding:16px;">
+        <!-- Legend -->
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+          <span class="res-badge res-pending" style="font-size:0.72rem;">⏳ Pending</span>
+          <span class="res-badge res-approved" style="font-size:0.72rem;">✅ Approved</span>
+          <span class="res-badge res-rejected" style="font-size:0.72rem;">❌ Rejected</span>
+        </div>
+
+        <!-- Reservation List -->
+        <div id="myReservationsList" style="display:flex;flex-direction:column;gap:10px;max-height:460px;overflow-y:auto;">
+          <div style="text-align:center;padding:40px 20px;color:#aaa;">
+            <div style="font-size:2.5rem;margin-bottom:8px;">📭</div>
+            <div style="font-size:0.88rem;">No reservations yet.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- end tabReservation -->
+
+
+<!-- ══ NOTIFICATIONS TAB ══ -->
+<div id="tabNotifications" class="admin-tab" style="display:none;">
+  <h2 class="tab-title">🔔 Notifications</h2>
+
+  <div style="max-width:760px;margin:0 auto;">
+
+    <!-- Header Card -->
+    <div style="background:#fff;border-radius:16px;overflow:hidden;
+                box-shadow:0 6px 28px rgba(108,63,199,0.13);border:1px solid #e0d8ff;margin-bottom:16px;">
+      <div style="background:linear-gradient(135deg,#2d1b69,#4a2a9e);padding:16px 22px;
+                  display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:38px;height:38px;background:rgba(255,255,255,0.12);border-radius:10px;
+                      display:flex;align-items:center;justify-content:center;font-size:1.3rem;">🔔</div>
+          <div>
+            <div style="color:#fff;font-weight:700;font-size:0.95rem;font-family:'Playfair Display',serif;">Notification Center</div>
+            <div style="color:rgba(200,184,240,0.75);font-size:0.75rem;" id="notifCountLabel">Loading...</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button onclick="markAllRead()"
+            style="background:rgba(212,160,23,0.15);border:1px solid rgba(212,160,23,0.4);
+                   color:#f5c842;padding:6px 14px;border-radius:8px;font-size:0.75rem;
+                   cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;
+                   transition:all 0.2s;">
+            ✓ Mark All Read
+          </button>
+          <button onclick="clearAllNotifications()"
+            style="background:rgba(231,76,60,0.12);border:1px solid rgba(231,76,60,0.3);
+                   color:#e74c3c;padding:6px 14px;border-radius:8px;font-size:0.75rem;
+                   cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;
+                   transition:all 0.2s;">
+            🗑 Clear All
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div style="display:flex;border-bottom:1px solid #f0ebff;padding:0 16px;">
+        <button class="notif-filter-btn notif-filter-active" id="nfAll" onclick="filterNotifications('all')"
+          style="padding:10px 18px;background:none;border:none;border-bottom:2px solid #6c3fc7;
+                 color:#6c3fc7;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:700;
+                 cursor:pointer;margin-bottom:-1px;transition:all 0.2s;">
+          All
+        </button>
+        <button class="notif-filter-btn" id="nfUnread" onclick="filterNotifications('unread')"
+          style="padding:10px 18px;background:none;border:none;border-bottom:2px solid transparent;
+                 color:#8272b0;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:600;
+                 cursor:pointer;margin-bottom:-1px;transition:all 0.2s;">
+          Unread
+        </button>
+        <button class="notif-filter-btn" id="nfRead" onclick="filterNotifications('read')"
+          style="padding:10px 18px;background:none;border:none;border-bottom:2px solid transparent;
+                 color:#8272b0;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:600;
+                 cursor:pointer;margin-bottom:-1px;transition:all 0.2s;">
+          Read
+        </button>
+      </div>
+    </div>
+
+    <!-- Notification Items -->
+    <div id="notifList" style="display:flex;flex-direction:column;gap:8px;">
+      <div style="text-align:center;padding:60px 20px;color:#aaa;background:#fff;border-radius:16px;border:1px solid #e0d8ff;">
+        <div style="font-size:3rem;margin-bottom:10px;">🔕</div>
+        <div style="font-size:0.9rem;font-weight:600;color:#8272b0;">No notifications yet</div>
+        <div style="font-size:0.8rem;margin-top:4px;">You're all caught up!</div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- end tabNotifications -->
